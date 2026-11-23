@@ -110,6 +110,24 @@ void main() {
       expect(game.board.tiles.length, 2); // the merged 4 and one new tile
     });
 
+    testWidgets('a merged tile keeps its old number while it slides', (tester) async {
+      final game = await newGame();
+      await tester.pumpWidget(TileMergeApp(game: game));
+      game.load(Board(random: Random(5))
+        ..place(0, 2, 2)
+        ..place(0, 3, 2));
+      await tester.pump();
+      Finder onBoard(String text) => find.descendant(of: find.byKey(const ValueKey('board')), matching: find.text(text));
+
+      await tester.tap(find.byTooltip('Move left'));
+      await tester.pump(const Duration(milliseconds: 100)); // halfway through the slide
+      expect(onBoard('4'), findsNothing);
+      expect(onBoard('2'), findsNWidgets(2));
+
+      await tester.pumpAndSettle();
+      expect(onBoard('4'), findsWidgets);
+    });
+
     testWidgets('the arrow buttons move the tiles too', (tester) async {
       final game = await newGame();
       await tester.pumpWidget(TileMergeApp(game: game));

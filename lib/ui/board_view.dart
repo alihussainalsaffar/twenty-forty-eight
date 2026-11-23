@@ -24,7 +24,7 @@ class BoardView extends StatelessWidget {
     Widget positioned(Tile t) => AnimatedPositioned(
           key: ValueKey(t.id),
           duration: slideDuration,
-          curve: Curves.easeInOut,
+          curve: Curves.easeOutCubic,
           left: at(t.col),
           top: at(t.row),
           width: cell,

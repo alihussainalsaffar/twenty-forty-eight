@@ -13,7 +13,7 @@ tile worth double, and that value is added to the score. The goal is to make a
 | Swipe in 4 directions, tiles move as far as possible | `_SwipeArea` (`lib/ui/game_page.dart`) and `Board.move` |
 | Equal tiles merge once per move into double the value, score goes up | `Board.move` |
 | A new random tile after every move that changed the board | `Board.move` calls `addRandomTile` |
-| Smooth animation | every tile is an `AnimatedPositioned` keyed by its id (`lib/ui/board_view.dart`); new tiles grow in and merged tiles pop (`lib/ui/tile_view.dart`) |
+| Smooth animation | every tile is an `AnimatedPositioned` keyed by its id (`lib/ui/board_view.dart`); tiles slide in 200 ms with an ease-out curve; a merged tile keeps its old number while it slides, then shows the doubled number and pops, and new tiles grow in after the slide (`lib/ui/tile_view.dart`) |
 | Game over when the grid is full and no neighbours match | `Board.canMove`, "Game over" message with **Try again** |
 | Restart button | **Restart** under the scores |
 | Current and best score shown live | `SCORE` and `BEST` boxes; the best score is saved with `shared_preferences` |
@@ -62,6 +62,6 @@ flutter run
 flutter test
 ```
 
-23 tests: the rules (start tiles, sliding, merging once, merge order, new tiles, no-op moves,
-game over, other sizes), the scores and options, and the app (swipe, arrow buttons, game over and
+24 tests: the rules (start tiles, sliding, merging once, merge order, new tiles, no-op moves,
+game over, other sizes), the scores and options, and the app (swipe, a merge that keeps its old number while sliding, arrow buttons, game over and
 Try again, win and Keep going, Restart, tablet layout).
